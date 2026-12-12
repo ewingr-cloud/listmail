@@ -6,7 +6,7 @@ ListMail is intended for organizations that need member enrollment, email verifi
 
 ## Project status
 
-**First hosted production release: v1.0.0 (2026-12-11).** This release establishes the production feature baseline for the existing ListMail service. See [CHANGELOG.md](CHANGELOG.md).
+**First hosted production release: v1.0.0 (2026-12-11).** The hosted system subsequently received an **organization-branding and navigation update (2026-12-12)**, documented in [CHANGELOG.md](CHANGELOG.md). No new standalone release/version is implied.
 
 **Source publication in progress.** The hosted application runs in an AppDeploy-managed environment. This public repository does not yet contain the deployable hosted source or a standalone application package. The production snapshot remains in the hosted deployment system. Cloning this repository does not start a working service, and this release designation must not be interpreted as a verified self-hosted build.
 
@@ -17,6 +17,7 @@ ListMail is intended for organizations that need member enrollment, email verifi
 - Review and approval before sending announcements
 - Email delivery, bounce/complaint processing, and unsubscribe support
 - Auditable administrative actions
+- Organization-specific logo settings with neutral platform branding and logo-aware organization navigation
 - Deployment flexibility and replaceable infrastructure components
 
 ## Deployment and portability
