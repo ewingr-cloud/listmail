@@ -6,6 +6,10 @@
 | --- | --- | --- |
 | React screens and navigation | Present | Not yet migrated |
 | Multiple organizations | Present | Configuration contract started |
+| Neutral platform logo and browser/PWA identity | Present in hosted update | Not yet migrated |
+| Per-organization logo upload, validation, storage and reset | Present in hosted update | Not yet migrated |
+| Shared organization-aware system-email branding | Present in hosted update | Not yet migrated |
+| Responsive logo-aware organization dropdown | Present in hosted update | Not yet migrated |
 | Membership enrollment and verification | Present | Not yet migrated |
 | Administrator invitations and access control | Present | Not yet migrated |
 | Announcement review and approval | Present | Not yet migrated |
@@ -21,7 +25,7 @@
 1. No hardcoded deployment domain, organization name, administrator identity, account number, or credential in portable source.
 2. Domain and sender identities are configurable without source changes.
 3. All privileged credentials remain server-side; public browser configuration contains no secrets.
-4. Tests cover organization isolation, administrator authorization, verification, announcement approval, unsubscribe, and duplicate delivery prevention.
+4. Tests cover organization isolation, administrator authorization, verification, announcement approval, unsubscribe, duplicate delivery prevention, logo-upload validation, branding fallback, authorized selector choices, and system-email image resolution.
 5. A clean install can be configured using documented example values.
 6. Existing hosted deployment remains unchanged until feature-parity and migration testing pass.
 
