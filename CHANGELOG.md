@@ -2,6 +2,36 @@
 
 Documented hosted production releases for ListMail. This repository currently tracks release milestones and project documentation; the AppDeploy-managed application source and runtime configuration are not published here.
 
+## Hosted reliability, membership and administration update — 2026-12-16 (America/Phoenix)
+
+**Scope:** Changes verified in the AppDeploy-hosted application, through hosted snapshot **v100**. This changelog is a sanitized operational record, not a source-code release. The GitHub repository does **not** mirror the deployable hosted source.
+
+### Email delivery, approval and inbound recovery
+- Reworked outbound SES transport and monitored send paths; the hosted application now uses signed HTTPS SES requests rather than relying on the earlier failing client/socket path.
+- Preserved explicit approval before member delivery. Dispatch uses durable per-recipient delivery attempts, bounded batches, safe retries only for known definitive failures, and holds uncertain SES outcomes for investigation instead of blindly resending.
+- Recipient eligibility is checked against verified identity, consent, active membership and delivery suppression. A changed recipient cohort after approval triggers protective interruption rather than widening distribution.
+- Durable approval-notification jobs and duplicate controls cover moderator messages. Inbound routes include an SQS backup and S3-backed reconciliation/review tooling, with manual recovery staged for approval rather than sent to members.
+- Added worker health, approval-notice status, SES event/suppression monitoring, and Super Admin diagnostic views. Scheduled digest, dispatch, feedback-sync and inbound-recovery jobs remain in the hosted environment.
+- The latest hosted status check reported enabled cron tasks with their most recent runs successful; a sample recovery-health event reported no failures, and feedback synchronization processed zero queued messages in that sample. These observations do **not** establish successful inbox delivery for any particular announcement.
+- The cloud worker/KV free-tier work discussed during the day is **not** independently verified by this repository snapshot; do not claim specific quota savings until usage is measured.
+
+### Member-facing features
+- Added secure member management links to newly distributed announcement emails. A member can review only their existing organization memberships, edit shared name/phone information, request a verified email change, and unsubscribe from one organization.
+- Email changes reject an address already registered to another ListMail contact. No automatic contact merging or new-list discovery/enrollment is provided from the management page.
+- Existing per-organization browser unsubscribe confirmation remains. **RFC 8058 email-client one-click unsubscribe headers have not been verified as implemented** and should not be claimed as completed.
+- The welcome message and announcement messages use distinct system/announcement footer presentations; the system-email preview was corrected to reflect that distinction. The preview opens by default.
+
+### Administrator and Settings UX
+- Improved organization Settings navigation for desktop and mobile, field spacing, copying email addresses, sign-up page controls, and preview consistency. The organization name remains read-only, without modifying its backend model.
+- Moved the existing platform-administrator invitation/list/removal interface into a dedicated Super Admin section; community administrator management remains in the organization page.
+- Community administrator rosters now include platform administrators only when they have an active membership in that community. Platform-wide access rights are unchanged by roster visibility.
+- Reorganized existing Super Admin diagnostics into overview, delivery, inbound, advanced, and platform-administrator sections. Existing confirmation gates and operational actions were retained.
+
+### Verification, scope, and follow-up
+- Last hosted AppDeploy version inspected: **v100** (UTC timestamp 2026-12-17 04:28:31). Its last deployment state was **ready** and validation passed. This is a deployment status, not a claim of full production end-to-end testing.
+- Review remaining items: confirm real delivered messages and suppression events; confirm inbound failover and approval notifications under controlled conditions; test recipient-management links and verified email migration end to end; check mobile layouts and admin roster filtering with actual organization memberships; and measure worker/database/cloud quota consumption.
+- All hosted configuration, credentials, subscriber data, cloud account identifiers, and raw operational payloads remain outside this public repository.
+
 ## Hosted branding and navigation update — 2026-12-12
 
 **Scope:** Deployed ListMail application only. This entry documents observed hosted changes; the implementation source is **not** included in this repository. No independent GitHub release or portable build was produced.
